@@ -46,7 +46,10 @@ async def main():
                 instructions="You are a helpful AI assistant that answers questions and provides information.",
                 input=input_text,
                 previous_response_id=last_response_id,
-                tools=[{"type": "web_search"}]
+                tools=[{"type": "web_search"},
+                       {"type": "code_interpreter",
+            "container": {"type": "auto"}},
+            ]
             )
             assistant_text = response.output_text
             print("Assistant:", assistant_text)
